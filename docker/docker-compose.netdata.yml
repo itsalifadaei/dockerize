@@ -1,0 +1,16 @@
+version: '3.5'
+
+services:
+### NetData ################################################
+    netdata:
+      image: netdata/netdata:latest
+      cap_add:
+        - SYS_PTRACE
+      volumes:
+        - /proc:/host/proc:ro
+        - /sys:/host/sys:ro
+        - /var/run/docker.sock:/var/run/docker.sock:ro
+        - ${NETDATA_CONFIG_PATH}:/etc/netdata
+      networks:
+        dockerize:
+          ipv4_address: ${NETWORK_NETDATA_IP}

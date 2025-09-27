@@ -1,0 +1,5 @@
+services:
+### mongodb Server #########################################
+    mongodb:
+      ports:
+        - "${MONGODB_HOST_PORT}:${MONGODB_PORT}"

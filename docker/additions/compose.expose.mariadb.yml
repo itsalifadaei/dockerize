@@ -1,0 +1,5 @@
+services:
+### mariadb Server #########################################
+    mariadb:
+      ports:
+        - "${MARIADB_HOST_PORT}:${MARIADB_PORT}"

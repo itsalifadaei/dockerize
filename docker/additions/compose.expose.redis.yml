@@ -1,0 +1,5 @@
+services:
+### redis Server #########################################
+    redis:
+      ports:
+        - "${REDIS_HOST_PORT}:${REDIS_PORT}"

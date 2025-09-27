@@ -1,0 +1,5 @@
+services:
+### php-fpm Server #########################################
+    php-fpm:
+      ports:
+        - "${PHP_FPM_HOST_PORT}:${NGINX_PHP_UPSTREAM_PORT}"

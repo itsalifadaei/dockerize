@@ -1,0 +1,5 @@
+services:
+### node Server #########################################
+    node:
+      ports:
+        - "${NODE_HOST_PORT}:80"

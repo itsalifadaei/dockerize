@@ -1,0 +1,23 @@
+volumes:
+  phpmyadmin:
+    driver: ${VOLUMES_DRIVER}
+
+services:
+### phpMyAdmin ###########################################
+    phpmyadmin:
+      image: phpmyadmin
+      environment:
+        - PMA_ARBITRARY=1
+        - PMA_HOST=${PMA_DB_ENGINE}
+        - MYSQL_USER=${PMA_USER}
+        - MYSQL_PASSWORD=${PMA_PASSWORD}
+        - MYSQL_ROOT_PASSWORD=${PMA_ROOT_PASSWORD}
+        - MAX_EXECUTION_TIME=${PMA_MAX_EXECUTION_TIME}
+        - MEMORY_LIMIT=${PMA_MEMORY_LIMIT}
+        - UPLOAD_LIMIT=${PMA_UPLOAD_LIMIT}
+        - PMA_ABSOLUTE_URI=${PHPMYADMIN_URI}
+        - PMA_PORT=${PMA_PORT}
+        - APACHE_PORT=${PMA_APACHE_PORT}
+      networks:
+        dockerize:
+          ipv4_address: ${NETWORK_PHPMYADMIN_IP}

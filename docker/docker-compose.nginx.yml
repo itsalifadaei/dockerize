@@ -1,0 +1,26 @@
+### NGINX Server #########################################
+services:
+    nginx:
+      build:
+        context: ./nginx
+        args:
+          - CHANGE_SOURCE=${CHANGE_SOURCE}
+          - PHP_UPSTREAM_CONTAINER=${NGINX_PHP_UPSTREAM_CONTAINER}
+          - PHP_UPSTREAM_PORT=${NGINX_PHP_UPSTREAM_PORT}
+          - ENABLE_PHP=${ENABLE_PHP}
+          - http_proxy
+          - https_proxy
+          - no_proxy
+          - ADMINISTRATION_USER=${ADMINISTRATION_USER}
+          - ADMINISTRATION_PASSWORD=${ADMINISTRATION_PASSWORD}
+      volumes:
+        - ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}${APP_CODE_CONTAINER_FLAG}
+        - ${NGINX_HOST_LOG_PATH}:/var/log/nginx
+        - ${NGINX_SITES_PATH}:/etc/nginx/sites-available
+        - ${NGINX_SSL_PATH}:/etc/nginx/ssl
+        - ./nginx/includes/:/etc/nginx/includes
+      mem_limit: ${NGINX_RAM_LIMIT:-128M}
+      cpus: ${NGINX_CPU_LIMIT:-0.25}
+      networks:
+        dockerize:
+          ipv4_address: ${NETWORK_NGINX_IP}
